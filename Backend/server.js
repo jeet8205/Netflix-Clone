@@ -11,6 +11,12 @@ dotenv.config();
 
 const app = express();
 
+function sanitizeUser(user) {
+    const safeUser = user.toObject();
+    delete safeUser.password;
+    return safeUser;
+}
+
 app.use(express.json());
 
 app.use(cookieParser());
@@ -77,7 +83,7 @@ app.post("/api/signup", async(req, res) => {
         console.log("user created");
         res.status(200).json({
             success: true,
-            user: user,
+            user: sanitizeUser(user),
             message: "User created successfully",
         })
 
@@ -131,7 +137,7 @@ app.post("/api/signin", async(req, res) => {
 
         return res.status(200).json({
             success: true,
-            user: user,
+            user: sanitizeUser(user),
             message: "User signed in successfully"
         })
 
