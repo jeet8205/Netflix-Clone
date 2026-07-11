@@ -33,8 +33,7 @@ const Navbar = () => {
       <ul className="hidden xl:flex space-x-6">
         <li className="cursor-pointer hover:text-[#e50914]">Home</li>
 
-        <li className="cursor-pointer hover:text-[#e50914]">Movies</li>
-        <li className="cursor-pointer hover:text-[#e50914]">Anime</li>
+
 
         <li className="cursor-pointer hover:text-[#e50914]">New & Popular</li>
         <li className="cursor-pointer hover:text-[#e50914]">Upcoming</li>
