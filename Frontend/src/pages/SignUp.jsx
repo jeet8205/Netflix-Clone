@@ -63,7 +63,7 @@ const SignUp = () => {
             disabled= {isLoading}
             className="w-full bg-[#e50914] text-white py-2 rounded text-base hover:opacity-85 cursor-pointer "
           >
-            Sign Up
+            {isLoading ? "Creating account..." : "Sign Up"}
           </button>
         </form>
 
