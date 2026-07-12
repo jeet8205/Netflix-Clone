@@ -5,7 +5,7 @@ axios.defaults.withCredentials = true;
 
 const API_URL= "http://localhost:5000/api";
 
-export const useAuthStore = create((set) => ({
+export const useAuthStore = create((set, get) => ({
     //initial state
     user: null,
     isLoading: false,
@@ -109,6 +109,74 @@ export const useAuthStore = create((set) => ({
             
         }
 
+    },
+
+    addToWatchlist: async (movieId) => {
+
+        const user = get().user;
+        
+        if (!user) {
+            return;
+        }
+
+        const userId = user._id;
+
+        try {
+            const response = await axios.post(`${API_URL}/watchlist/add`, {
+                userId,
+                movieId,
+            });
+
+            set({
+                user: {
+                    ...user,
+                    watchlist: response.data.watchlist,
+                },
+            })
+            
+        } catch (error) {
+            set({
+                error: error.response?.data?.message || "Couldn't add movie to watchlist. ",
+            });
+
+            throw error;
+        }
+
+
+    },
+    removeFromWatchlist: async (movieId) => {
+
+        const user = get().user;
+        
+        if (!user) {
+            return;
+        }
+
+        const userId = user._id;
+
+        try {
+            const response = await axios.post(`${API_URL}/watchlist/remove`, {
+                userId,
+                movieId,
+            });
+
+            set({
+                user: {
+                    ...user,
+                    watchlist: response.data.watchlist,
+                },
+            })
+            
+        } catch (error) {
+            set({
+                error: error.response?.data?.message || "Couldn't remove movie from the  watchlist. ",
+            });
+
+            throw error;
+        }
+
+
     }
+
 }));
 

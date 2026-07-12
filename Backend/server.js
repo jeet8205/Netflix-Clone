@@ -9,6 +9,16 @@ import cors from "cors";
 
 dotenv.config();
 
+const TMDB_OPTIONS = {
+  headers: {
+    accept: "application/json",
+    Authorization: `Bearer ${process.env.TMDB_BEARER_TOKEN}`,
+  },
+};
+
+
+
+
 const app = express();
 
 function sanitizeUser(user) {
@@ -194,6 +204,112 @@ app.post("/api/signout", async(req, res) => {
         message: "User signed out successfully"
     })
 })
+
+app.post("/api/watchlist/add", async(req, res) => {
+    try {
+        const { userId, movieId } = req.body;
+
+        const user = await User.findByIdAndUpdate(
+            userId,
+            { $addToSet: { watchlist: movieId } },
+            { new: true }
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Movie added to watchlist successfully",
+            watchlist: user.watchlist
+        });
+        
+    } catch (error) {
+        res.status(500).json({
+            message: `Couldn't add movie to watchlist: ${error.message}`
+        });
+    }
+
+
+})
+
+app.get("/api/watchlist/:userId", async(req, res) => {
+    try {
+        const user = await User.findById(req.params.userId);
+        res.status(200).json({watchlist: user.watchlist});
+    } catch (error) {
+        res.status(500).json({
+            message: `Couldn't fetch watchlist: ${error.message}`
+        })
+    }
+})
+
+app.post("/api/watchlist/remove", async (req, res) => {
+    try {
+
+        const { userId, movieId } = req.body;
+
+        const user = await User.findByIdAndUpdate(
+            userId,
+            {
+                $pull: {
+                    watchlist: movieId
+                }
+            },
+            { new: true }
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Movie removed from watchlist successfully",
+            watchlist: user.watchlist
+        });
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: `Couldn't remove movie from watchlist: ${error.message}`
+        });
+
+    }
+});
+
+app.get("/api/search", async (req, res) => {
+  try {
+    const { q } = req.query;
+
+    if (!q) {
+      return res.status(400).json({
+        success: false,
+        message: "Search query is required",
+      });
+    }
+
+    const response = await fetch(
+      `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(
+        q
+      )}&language=en-US&page=1`,
+      TMDB_OPTIONS
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.log(data);
+
+      return res.status(response.status).json(data);
+    }
+
+    res.status(200).json({
+      success: true,
+      results: data.results,
+    });
+  } catch (error) {
+    console.log(error);
+
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
 
 app.listen(PORT, () => {
     connectToDB();

@@ -8,6 +8,8 @@ import SignUp from "./pages/SignUp";
 import { Toaster } from "react-hot-toast";
 import { useAuthStore } from "./store/authStore";
 import AiRecommendation from "./pages/AiRecommendation";
+import Watchlist from "./pages/Watchlist";
+import SearchPage from "./pages/SearchPage";
 
 const App = () => {
   const { fetchUser, fetchingUser } = useAuthStore();
@@ -29,6 +31,8 @@ const App = () => {
       <Routes>
         <Route path={"/"} element={<Homepage />} />
         <Route path={"/movie/:id"} element={<Moviepage />} />
+        <Route path={"/watchlist"} element={<Watchlist />} />
+        <Route path={"/search"} element={<SearchPage />} />
         <Route path={"/signin"} element={<Signin />} />
         <Route path={"/signup"} element={<SignUp />} />
         <Route path={"/ai-recommendations"} element={<AiRecommendation />} />

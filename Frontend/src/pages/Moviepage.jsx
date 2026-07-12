@@ -1,13 +1,18 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router";
-import { Play } from "lucide-react";
+import { Play, Heart, Check } from "lucide-react";
+import { useAuthStore } from "../store/authStore";
 
 const Moviepage = () => {
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
   const [recommendations, setRecommendations] = useState([]);
   const [trailerKey, setTrailerKey] = useState(null);
+
+  const { user, addToWatchlist } = useAuthStore();
+
+  const isWatchlisted = user?.watchlist?.includes(movie?.id?.toString());
 
   const options = {
     method: "GET",
@@ -38,8 +43,10 @@ const Moviepage = () => {
     )
       .then((res) => res.json())
       .then((res) => {
-        const trailer = res.results?.find((vid) => vid.site === "YouTube" && vid.type === "Trailer");
-        setTrailerKey(trailer?.key ||null);
+        const trailer = res.results?.find(
+          (vid) => vid.site === "YouTube" && vid.type === "Trailer",
+        );
+        setTrailerKey(trailer?.key || null);
       })
       .catch((err) => console.error(err));
   }, [id]);
@@ -52,10 +59,27 @@ const Moviepage = () => {
     );
   }
 
+  // button style classes for Watch Now and Add to Watchlist
+
+  const watchlistButtonClass = isWatchlisted
+    ? "bg-gray-600 border border-gray-300 cursor-not-allowed"
+    : "bg-gray-700 border border-gray-300 hover:bg-gray-600  cursor-pointer ";
+
+  const watchlistButtonText = isWatchlisted ? "Added" : "Add to Watchlist";
+
+  const watchlistIcon = isWatchlisted ? (
+    <Check className="w-5 h-5 " />
+  ) : (
+    <Heart className="w-5 h-5  text-red-500" />
+  );
+
+  const buttonBaseClass =
+    "flex items-center justify-center gap-2 py-3 px-5 rounded-full text-white text-sm md:text-base transition-all";
+
   return (
     <div className="min-h-screen bg-[#181818] text-white">
       <div
-        className="relative h-[60vh] flex item-end"
+        className="relative h-[60vh] flex items-end"
         style={{
           backgroundImage: `url(https://image.tmdb.org/t/p/original${movie.backdrop_path})`,
           backgroundSize: "cover",
@@ -78,17 +102,36 @@ const Moviepage = () => {
             </div>
             <div className="flex gap-2 ">
               {movie.genres.map((genre) => (
-                <span className="bg-gray-800 px-3 py-1 rounded-full text-sm">
+                <span
+                  key={genre.id}
+                  className="bg-gray-800 px-3 py-1 rounded-full text-sm"
+                >
                   {genre.name}
                 </span>
               ))}
             </div>
             <p className="max-w-2xl text-gray-200 mt-2 ">{movie.overview}</p>
-            <Link to={`https://www.youtube.com/watch?v=${trailerKey}`} target="_blank">
-            <button className="flex justify-center items-center bg-[#e50914] text-white py-3 px-4 rounded-full cursor-pointer text-sm md:text-base mt-2 md:mt-4">
-              <Play className="mr-2 w-4 h-5 md:w-5 md:h-5" /> Watch Now
-            </button>
-            </Link>
+
+            <div className="flex gap-10 mt-4">
+              <Link
+                to={`https://www.youtube.com/watch?v=${trailerKey}`}
+                target="_blank"
+              >
+                <button
+                  className={`${buttonBaseClass} bg-[#E50914] hover:bg-red-700`}
+                >
+                  <Play className="mr-2 w-4 h-5 md:w-5 md:h-5" /> Watch Now
+                </button>
+              </Link>
+              <button
+                onClick={() => addToWatchlist(movie.id)}
+                disabled={isWatchlisted}
+                className={`${buttonBaseClass} ${watchlistButtonClass}`}
+              >
+                {watchlistIcon}
+                {watchlistButtonText}
+              </button>
+            </div>
           </div>
         </div>
       </div>
