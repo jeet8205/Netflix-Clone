@@ -64,24 +64,38 @@ export const useAuthStore = create((set, get) => ({
     },
 
     fetchUser: async () => {
-        set({fetchingUser: true, error: null});
+        
+    set({ fetchingUser: true, error: null });
 
-        try {
+    try {
+        const response = await axios.get(`${API_URL}/fetchuser`);
 
-            const response = await axios.get(`${API_URL}/fetchuser`);
-            set({user: response?.data?.user, fetchingUser: false});
+        set({
+            user: response.data.user,
+            fetchingUser: false,
+            error: null,
+        });
 
-        } catch (error) {
+    } catch (error) {
 
+        if (error.response?.status === 401) {
             set({
+                user: null,
                 fetchingUser: false,
                 error: null,
-                user: null
             });
 
-            throw error
-            
+            return;
         }
+
+        set({
+            user: null,
+            fetchingUser: false,
+            error: error.message,
+        });
+
+        console.error(error);
+    }
     },
 
     logout: async () => {
