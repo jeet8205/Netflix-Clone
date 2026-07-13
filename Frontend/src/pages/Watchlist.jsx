@@ -69,11 +69,27 @@ const Watchlist = () => {
   return (
     <div className="min-h-screen bg-[#181818] text-white p-8">
       <h1 className="text-2xl font-bold mb-8">My Watchlist</h1>
-      <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-6">
-        {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} onRemove={handleRemove} />
-        ))}
-      </div>
+
+      {isLoading ? (
+        <div className="flex justify-center items-center h-[50vh]">
+          <p className="text-gray-400 text-lg">Loading...</p>
+        </div>
+      ) : movies.length === 0 ? (
+        <div className="flex flex-col justify-center items-center h-[50vh]">
+          <h2 className="text-3xl font-semibold mb-4">
+            Your watchlist is empty
+          </h2>
+          <p className="text-gray-400">
+            Start adding movies to your watchlist .
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          {movies.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} onRemove={handleRemove} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
