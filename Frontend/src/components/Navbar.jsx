@@ -46,7 +46,7 @@ const Navbar = () => {
         />
       </Link>
 
-      <ul className="hidden xl:flex items-center space-x-10">
+      <ul className="hidden xl:flex items-center space-x-25">
         <li className="cursor-pointer hover:text-[#e50914]">Home</li>
 
         <li className="cursor-pointer hover:text-[#e50914]">New & Popular</li>
@@ -63,21 +63,21 @@ const Navbar = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={handleSearch}
-            className="bg-[#333333] px-4 py-2 rounded-full w-64 pr-10 outline-none"
+            className="bg-[#333333] px-4 py-2 rounded-full w-52 pr-10 outline-none"
             placeholder="Search..."
           />
           <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-5">
           <Link to={user ? "ai-recommendations" : "signin"}>
-            <button className="bg-[#e50914] px-4 py-2 text-white cursor-pointer rounded-md">
+            <button className="bg-[#e50914] px-3 py-2 text-white  cursor-pointer rounded-md">
               Get AI Picks
             </button>
           </Link>
 
           {!user ? (
             <Link to={"/signin"}>
-              <button className="border border-[#333333] px-4 py-2  cursor-pointer rounded-md">
+              <button className="border border-[#e50914] px-6 py-2 hover:bg-[#333333] cursor-pointer rounded-md">
                 Sign In
               </button>
             </Link>
