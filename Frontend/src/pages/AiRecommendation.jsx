@@ -98,11 +98,11 @@ const AiRecommendation = () => {
  `;
 
     const result = await getAiRecommendation(userPrompt);
-    
+
     if (result) {
       const optimisedResult = result
-      .replace(/```json\n/i, "")
-      .replace(/\n```/i, "");
+        .replace(/```json\n/i, "")
+        .replace(/\n```/i, "");
       try {
         const recommendationArray = JSON.parse(optimisedResult);
         setRecommendation(recommendationArray);
@@ -175,8 +175,12 @@ const AiRecommendation = () => {
               <button
                 type="button"
                 onClick={handleBack}
-                disabled={step == 0 || isLoading}
-                className="px-6 py-2 rounded-lg font-semibold transition border-2 border-[#444] text-white bg-[#181818] hover:bg-[#3a3838] cursor-pointer"
+                disabled={step === 0 || isLoading}
+                className={`px-6 py-2 rounded-lg font-semibold transition border-2 ${
+                  step === 0 || isLoading
+                    ? "border-gray-500 bg-gray-500 text-gray-300 cursor-not-allowed"
+                    : "border-[#444] text-white bg-[#181818] hover:bg-[#3a3838] cursor-pointer"
+                }`}
               >
                 Back
               </button>

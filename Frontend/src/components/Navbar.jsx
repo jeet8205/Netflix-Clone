@@ -34,11 +34,10 @@ const Navbar = () => {
     navigate(`/search?q=${encodeURIComponent(query)}`);
 
     setSearchQuery("");
-
-  }
+  };
 
   return (
-    <nav className="bg-black text-gray-200 flex justify-between items-center p-4 h-20 text-sm md:text-[15px] font-medium text-nowrap">
+    <nav className="bg-black text-gray-200 flex justify-between items-center px-7 py-4 h-20 text-sm md:text-[15px] font-medium text-nowrap">
       <Link to="/">
         <img
           src={Logo}
@@ -47,7 +46,7 @@ const Navbar = () => {
         />
       </Link>
 
-      <ul className="hidden xl:flex space-x-6">
+      <ul className="hidden xl:flex items-center space-x-10">
         <li className="cursor-pointer hover:text-[#e50914]">Home</li>
 
         <li className="cursor-pointer hover:text-[#e50914]">New & Popular</li>
@@ -64,14 +63,14 @@ const Navbar = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={handleSearch}
-            className="bg-[#333333] px-4 py-2 rounded-full min-w-72 pr-10 outline-none"
+            className="bg-[#333333] px-4 py-2 rounded-full w-64 pr-10 outline-none"
             placeholder="Search..."
           />
           <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
         </div>
         <div className="flex items-center gap-3">
           <Link to={user ? "ai-recommendations" : "signin"}>
-            <button className="bg-[#e50914] px-5 py-2 text-white cursor-pointer rounded-md">
+            <button className="bg-[#e50914] px-4 py-2 text-white cursor-pointer rounded-md">
               Get AI Picks
             </button>
           </Link>
