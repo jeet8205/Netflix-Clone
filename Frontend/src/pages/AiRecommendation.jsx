@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { data } from "react-router";
 import { toast } from "react-hot-toast";
 import { getAiRecommendation } from "../lib/AIModel";
 import RecommendedMovies from "../components/RecommendedMovies";
@@ -99,12 +98,11 @@ const AiRecommendation = () => {
  `;
 
     const result = await getAiRecommendation(userPrompt);
-    setIsLoading(false);
-
+    
     if (result) {
       const optimisedResult = result
-        .replace(/```json\n/i, "")
-        .replace(/\n```/i, "");
+      .replace(/```json\n/i, "")
+      .replace(/\n```/i, "");
       try {
         const recommendationArray = JSON.parse(optimisedResult);
         setRecommendation(recommendationArray);
@@ -115,6 +113,7 @@ const AiRecommendation = () => {
     } else {
       toast.error("Failed to get recommendations.");
     }
+    setIsLoading(false);
   };
 
   return (
@@ -127,9 +126,10 @@ const AiRecommendation = () => {
       )}
       {recommendation && recommendation.length > 0 ? (
         <div className="w-full max-w-7xl mx-auto mt-2">
-            <h2 className="text-2xl font-bold text-white mb-4 text-center">Recommended Movies</h2>
-            <RecommendedMovies movieTitles={recommendation} />
-
+          <h2 className="text-2xl font-bold text-white mb-4 text-center">
+            Recommended Movies
+          </h2>
+          <RecommendedMovies movieTitles={recommendation} />
         </div>
       ) : (
         <div className="relative w-full max-w-md mx-auto rounded-2xl bg-[#181818]/90 shadow-2xl border border-[#333] px-8 py-10 mt-4 flex flex-col items-center min-h-[480px]">
@@ -175,7 +175,7 @@ const AiRecommendation = () => {
               <button
                 type="button"
                 onClick={handleBack}
-                disabled={step == 0}
+                disabled={step == 0 || isLoading}
                 className="px-6 py-2 rounded-lg font-semibold transition border-2 border-[#444] text-white bg-[#181818] hover:bg-[#3a3838] cursor-pointer"
               >
                 Back
@@ -188,9 +188,17 @@ const AiRecommendation = () => {
                     : handleNext
                 }
                 disabled={!inputs[steps[step].name] || isLoading}
-                className="px-6 py-2 rounded-lg font-semibold transition border-2 border-[#e50914] text-white bg-[#e50914] hover:bg-[#a8060e] ml-2 cursor-pointer"
+                className={`px-6 py-2 rounded-lg font-semibold transition border-2 border-[#e50914] text-white ml-2 ${
+                  isLoading
+                    ? "bg-gray-500 border-gray-500 cursor-not-allowed"
+                    : "bg-[#e50914] hover:bg-[#a8060e] cursor-pointer"
+                }`}
               >
-                {step === steps.length - 1 ? "Submit" : "Next"}
+                {step === steps.length - 1
+                  ? isLoading
+                    ? "Waiting for recommendations..."
+                    : "Submit"
+                  : "Next"}
               </button>
             </div>
           </div>
