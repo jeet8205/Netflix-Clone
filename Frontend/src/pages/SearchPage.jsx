@@ -19,7 +19,7 @@ const SearchPage = () => {
         setIsLoading(true);
 
         const response = await axios.get(
-          `http://localhost:5000/api/search?q=${encodeURIComponent(query)}`,
+          `http://13.50.94.251:5000/api/search?q=${encodeURIComponent(query)}`,
         );
 
         setMovies(response.data.results);    

@@ -3,7 +3,7 @@ import axios from "axios";
 
 axios.defaults.withCredentials = true;
 
-const API_URL= "http://localhost:5000/api";
+const API_URL = "http://13.50.94.251:5000/api";
 
 export const useAuthStore = create((set, get) => ({
     //initial state
