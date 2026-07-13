@@ -98,7 +98,7 @@ Netflix-Clone/
 
 
 
-Then the README will automatically display them:
+
 
 ![Homepage](screenshots/homepage.png)
 
