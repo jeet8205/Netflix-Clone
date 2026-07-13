@@ -29,21 +29,26 @@ const Watchlist = () => {
 
   useEffect(() => {
     if (!user) {
+      setMovies([]);
+      setIsLoading(false);
       return;
     }
+
     if (user.watchlist.length === 0) {
       setMovies([]);
       setIsLoading(false);
       return;
     }
 
+    setIsLoading(true);
+
     const fetchWatchlistMovies = async () => {
       try {
         const moviePromises = user.watchlist.map((movieId) =>
           fetchMovie(movieId),
         );
+
         const movies = await Promise.all(moviePromises);
-        console.log("movies", movies);
 
         setMovies(movies);
         setIsLoading(false);
