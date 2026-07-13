@@ -96,14 +96,7 @@ Netflix-Clone/
 
 ## 📸 Screenshots
 
-Create a folder named **screenshots** in your repository and add these
-files:
 
--   homepage.png
--   signin.png
--   search.png
--   watchlist.png
--   ai-recommendations.png
 
 Then the README will automatically display them:
 
