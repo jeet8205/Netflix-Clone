@@ -73,6 +73,8 @@ const Watchlist = () => {
     }
   };
 
+  console.log("Watchlist user:", user);
+
   return (
     <div className="min-h-screen bg-[#181818] text-white p-8">
       <h1 className="text-2xl font-bold mb-8">My Watchlist</h1>
