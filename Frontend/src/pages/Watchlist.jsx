@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { useAuthStore } from "../store/authStore";
 import MovieCard from "../components/MovieCard";
 
 const Watchlist = () => {
   const { user, removeFromWatchlist } = useAuthStore();
+
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -79,13 +81,31 @@ const Watchlist = () => {
         <div className="flex justify-center items-center h-[50vh]">
           <p className="text-gray-400 text-lg">Loading...</p>
         </div>
+      ) : !user ? (
+        <div className="flex flex-col justify-center items-center h-[50vh]">
+          <h2 className="text-3xl font-semibold mb-4">
+            Sign in to view your watchlist
+          </h2>
+
+          <p className="text-gray-400 mb-6">
+            Save your favourite movies and access them anytime.
+          </p>
+
+          <Link
+            to="/signin"
+            className="bg-red-600 hover:bg-red-700 px-6 py-3 rounded font-semibold transition"
+          >
+            Sign In
+          </Link>
+        </div>
       ) : movies.length === 0 ? (
         <div className="flex flex-col justify-center items-center h-[50vh]">
           <h2 className="text-3xl font-semibold mb-4">
             Your watchlist is empty
           </h2>
+
           <p className="text-gray-400">
-            Start adding movies to your watchlist .
+            Start adding movies to your watchlist.
           </p>
         </div>
       ) : (
