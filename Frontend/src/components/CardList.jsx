@@ -1,5 +1,5 @@
 import React from "react";
-import CardImg from "../assets/CardImg.jpg";
+import CardImg from "../assets/cardimg.jpg";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { useEffect, useState } from "react";
